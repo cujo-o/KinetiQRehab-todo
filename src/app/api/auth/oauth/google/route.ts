@@ -30,8 +30,8 @@ export async function GET(request: Request) {
     path: "/",
     maxAge: 600,
   };
-  cookieStore.set("tally_oauth_state", state, opts);
-  cookieStore.set("tally_oauth_verifier", verifier, opts);
+  cookieStore.set("kinetiqrehab_oauth_state", state, opts);
+  cookieStore.set("kinetiqrehab_oauth_verifier", verifier, opts);
 
   const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   authUrl.searchParams.set("client_id", clientId);

@@ -6,12 +6,12 @@ import { addDaysIso } from "@/lib/dates";
 
 export const DEMO_USERS = {
   primary: {
-    email: "demo@tally.app",
+    email: "demo@kinetiqrehab.app",
     password: "DemoPass123!",
     name: "Jordan Taylor",
   },
   collaborator: {
-    email: "alex@tally.app",
+    email: "alex@kinetiqrehab.app",
     password: "DemoPass123!",
     name: "Alex Rivera",
   },

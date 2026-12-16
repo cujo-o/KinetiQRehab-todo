@@ -11,8 +11,8 @@ export async function GET(request: Request) {
   const errorParam = url.searchParams.get("error");
 
   const cookieStore = await cookies();
-  const storedState = cookieStore.get("tally_oauth_state")?.value;
-  cookieStore.delete("tally_oauth_state");
+  const storedState = cookieStore.get("kinetiqrehab_oauth_state")?.value;
+  cookieStore.delete("kinetiqrehab_oauth_state");
 
   if (errorParam || !code || !state || !storedState || state !== storedState) {
     return NextResponse.redirect(new URL("/login?error=oauth_failed", origin));
@@ -57,7 +57,7 @@ export async function GET(request: Request) {
     const headers = {
       Authorization: `Bearer ${tokenData.access_token}`,
       Accept: "application/vnd.github+json",
-      "User-Agent": "Tally-Todo-App",
+      "User-Agent": "KinetiQRehab-todo",
     };
 
     const userRes = await fetch("https://api.github.com/user", { headers });

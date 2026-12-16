@@ -18,7 +18,7 @@ export async function GET(request: Request) {
   const redirectUri = `${origin}/api/auth/oauth/github/callback`;
 
   const cookieStore = await cookies();
-  cookieStore.set("tally_oauth_state", state, {
+  cookieStore.set("kinetiqrehab_oauth_state", state, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",

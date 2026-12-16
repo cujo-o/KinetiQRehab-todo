@@ -92,7 +92,7 @@ export function ShareListModal({
       title={`Share “${list.name}”`}
       description={
         isOwner
-          ? "Invite another Tally account by email to collaborate on this list."
+          ? "Invite another KinetiQRehab-todo account by email to collaborate on this list."
           : `Owned by ${list.ownerName} (${list.ownerEmail}).`
       }
       maxWidthClass="max-w-[468px]"

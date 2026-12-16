@@ -37,7 +37,7 @@ import { addDaysIso } from "@/lib/dates";
 let testDbPath = "";
 
 beforeAll(async () => {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "tally-test-"));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "kinetiqrehab-todo-test-"));
   testDbPath = path.join(tmpDir, "test.db");
   process.env.DATABASE_URL = `file:${testDbPath}`;
   process.env.DISABLE_RATE_LIMIT = "true";

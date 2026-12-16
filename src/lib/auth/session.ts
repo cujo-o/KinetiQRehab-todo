@@ -4,7 +4,7 @@ import { ensureDb } from "@/db";
 import { sessions, users } from "@/db/schema";
 import { generateOpaqueToken, hashToken } from "./crypto";
 
-export const SESSION_COOKIE_NAME = "tally_session";
+export const SESSION_COOKIE_NAME = "kinetiqrehab_session";
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
 const SESSION_RENEW_THRESHOLD_MS = 15 * 24 * 60 * 60 * 1000; // renew when <15 days left
 

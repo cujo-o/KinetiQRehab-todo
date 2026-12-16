@@ -1,4 +1,4 @@
-# Tally — To-Do List Web App
+# KinetiQRehab-todo
 
 A fast, secure, multi-user to-do list web application built with Next.js, TypeScript, Tailwind CSS, Drizzle ORM, and SQLite / Turso (libSQL).
 
@@ -34,8 +34,8 @@ Run `pnpm db:seed` (locally or against your production Turso database) to create
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
-| Primary test account | `demo@tally.app` | `DemoPass123!` |
-| Collaborator account | `alex@tally.app` | `DemoPass123!` |
+| Primary test account | `demo@kinetiqrehab.app` | `DemoPass123!` |
+| Collaborator account | `alex@kinetiqrehab.app` | `DemoPass123!` |
 
 ## Running Locally
 

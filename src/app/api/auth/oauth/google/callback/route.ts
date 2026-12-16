@@ -11,11 +11,11 @@ export async function GET(request: Request) {
   const errorParam = url.searchParams.get("error");
 
   const cookieStore = await cookies();
-  const storedState = cookieStore.get("tally_oauth_state")?.value;
-  const verifier = cookieStore.get("tally_oauth_verifier")?.value;
+  const storedState = cookieStore.get("kinetiqrehab_oauth_state")?.value;
+  const verifier = cookieStore.get("kinetiqrehab_oauth_verifier")?.value;
 
-  cookieStore.delete("tally_oauth_state");
-  cookieStore.delete("tally_oauth_verifier");
+  cookieStore.delete("kinetiqrehab_oauth_state");
+  cookieStore.delete("kinetiqrehab_oauth_verifier");
 
   if (errorParam || !code || !state || !storedState || state !== storedState || !verifier) {
     return NextResponse.redirect(new URL("/login?error=oauth_failed", origin));

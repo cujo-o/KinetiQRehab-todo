@@ -82,7 +82,7 @@ interface DbHolder {
   initPromise: Promise<void> | null;
 }
 
-const globalForDb = globalThis as unknown as { __tallyDb?: DbHolder };
+const globalForDb = globalThis as unknown as { __kinetiqTodoDb?: DbHolder };
 
 function resolveDatabaseUrl(): string {
   const url = process.env.DATABASE_URL?.trim() || "file:./data/app.db";
@@ -99,26 +99,26 @@ function resolveDatabaseUrl(): string {
 
 function getHolder(): DbHolder {
   const url = resolveDatabaseUrl();
-  if (globalForDb.__tallyDb && globalForDb.__tallyDb.url === url) {
-    return globalForDb.__tallyDb;
+  if (globalForDb.__kinetiqTodoDb && globalForDb.__kinetiqTodoDb.url === url) {
+    return globalForDb.__kinetiqTodoDb;
   }
 
-  if (globalForDb.__tallyDb) {
-    globalForDb.__tallyDb.client.close();
+  if (globalForDb.__kinetiqTodoDb) {
+    globalForDb.__kinetiqTodoDb.client.close();
   }
 
   const authToken = process.env.DATABASE_AUTH_TOKEN?.trim() || undefined;
   const client = createClient({ url, authToken });
   const db = drizzle(client, { schema });
 
-  globalForDb.__tallyDb = {
+  globalForDb.__kinetiqTodoDb = {
     url,
     client,
     db,
     initPromise: null,
   };
 
-  return globalForDb.__tallyDb;
+  return globalForDb.__kinetiqTodoDb;
 }
 
 export async function ensureDb(): Promise<LibSQLDatabase<typeof schema>> {
@@ -147,8 +147,8 @@ export function getRawClient(): Client {
 }
 
 export function closeDbForTesting(): void {
-  if (globalForDb.__tallyDb) {
-    globalForDb.__tallyDb.client.close();
-    globalForDb.__tallyDb = undefined;
+  if (globalForDb.__kinetiqTodoDb) {
+    globalForDb.__kinetiqTodoDb.client.close();
+    globalForDb.__kinetiqTodoDb = undefined;
   }
 }

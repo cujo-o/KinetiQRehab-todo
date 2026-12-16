@@ -22,8 +22,8 @@ const ThemeContext = createContext<ThemeContextValue>({
   setTheme: () => {},
 });
 
-const STORAGE_KEY = "tally-theme";
-const THEME_EVENT = "tally-theme-change";
+const STORAGE_KEY = "kinetiqrehab-theme";
+const THEME_EVENT = "kinetiqrehab-theme-change";
 
 function applyThemeToDocument(theme: Theme) {
   const root = document.documentElement;

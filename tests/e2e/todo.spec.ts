@@ -4,7 +4,7 @@ function uniqueEmail(prefix: string): string {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}@example.com`;
 }
 
-test.describe("Tally To-Do Web App E2E", () => {
+test.describe("KinetiQRehab-todo E2E", () => {
   test("redirects unauthenticated visitors from protected routes to login", async ({
     page,
   }) => {

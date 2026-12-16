@@ -23,7 +23,7 @@ export function AuthShell({
         <Link
           href="/login"
           className="rounded-lg focus-visible:outline-offset-4"
-          aria-label="Tally home"
+          aria-label="KinetiQRehab-todo home"
         >
           <Logo />
         </Link>

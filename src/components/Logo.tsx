@@ -11,10 +11,10 @@ export function Logo({
 }) {
   const iconSize = size === "sm" ? "h-6 w-6" : "h-7 w-7";
   return (
-    <span className={cn("inline-flex items-center gap-2 select-none", className)}>
+    <span className={cn("inline-flex min-w-0 items-center gap-2 select-none", className)}>
       <span
         className={cn(
-          "inline-flex items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] shadow-[var(--shadow-sm)]",
+          "inline-flex shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] shadow-[var(--shadow-sm)]",
           iconSize
         )}
         aria-hidden="true"
@@ -32,8 +32,8 @@ export function Logo({
         </svg>
       </span>
       {showWordmark && (
-        <span className="text-[15px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
-          Tally
+        <span className="truncate text-[14.5px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+          KinetiQRehab-todo
         </span>
       )}
     </span>
