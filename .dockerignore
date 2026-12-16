@@ -1,0 +1,10 @@
+node_modules
+.next
+data
+*.db
+.env
+.env.*
+!.env.example
+playwright-report
+test-results
+.git
