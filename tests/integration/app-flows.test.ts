@@ -4,6 +4,7 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { eq } from "drizzle-orm";
 import { closeDbForTesting, ensureDb } from "@/db";
+import { DEMO_USERS, seedDemoAccountsIfEmpty } from "@/db/seed-data";
 import { users } from "@/db/schema";
 import {
   AuthError,
@@ -270,5 +271,34 @@ describe("Lists, Items, Due Dates, Reorder, Clear Completed, Sharing, and IDOR S
     await expect(getListDetail(list.id, alice.user.id)).rejects.toMatchObject({
       status: 404,
     });
+  });
+
+  it("seeds demo accounts idempotently with sample lists and working credentials", async () => {
+    const db = await ensureDb();
+
+    const first = await seedDemoAccountsIfEmpty(db);
+    expect(first.seeded).toBe(true);
+
+    // Calling again is a safe no-op
+    const second = await seedDemoAccountsIfEmpty(db);
+    expect(second.seeded).toBe(false);
+
+    // Both demo accounts can log in and see their lists + shared lists
+    const primaryLogin = await loginUser({
+      email: DEMO_USERS.primary.email,
+      password: DEMO_USERS.primary.password,
+    });
+    const collabLogin = await loginUser({
+      email: DEMO_USERS.collaborator.email,
+      password: DEMO_USERS.collaborator.password,
+    });
+
+    const primaryLists = await getUserLists(primaryLogin.user.id);
+    expect(primaryLists.length).toBe(4); // 3 owned + 1 shared viewer
+    expect(primaryLists.some((l) => l.name === "Product Launch" && l.overdueCount > 0)).toBe(true);
+    expect(primaryLists.some((l) => l.name === "Design Review" && l.role === "viewer")).toBe(true);
+
+    const collabLists = await getUserLists(collabLogin.user.id);
+    expect(collabLists.some((l) => l.name === "Product Launch" && l.role === "editor")).toBe(true);
   });
 });

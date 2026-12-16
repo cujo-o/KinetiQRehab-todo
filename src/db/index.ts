@@ -3,6 +3,7 @@ import path from "node:path";
 import { createClient, type Client } from "@libsql/client";
 import { drizzle, type LibSQLDatabase } from "drizzle-orm/libsql";
 import * as schema from "./schema";
+import { seedDemoAccountsIfEmpty } from "./seed-data";
 
 const LOCAL_PRAGMAS = [
   `PRAGMA busy_timeout = 5000`,
@@ -141,6 +142,15 @@ export async function ensureDb(): Promise<LibSQLDatabase<typeof schema>> {
         }
       }
       await holder.client.batch(SCHEMA_STATEMENTS, "write");
+
+      const skipAutoSeed =
+        process.env.NODE_ENV === "test" ||
+        process.env.VITEST === "true" ||
+        process.env.DISABLE_AUTO_SEED === "true";
+
+      if (!skipAutoSeed) {
+        await seedDemoAccountsIfEmpty(holder.db);
+      }
     })().catch((err) => {
       holder.initPromise = null;
       throw err;

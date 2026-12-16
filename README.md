@@ -23,19 +23,21 @@ A fast, secure, multi-user to-do list web application built with Next.js, TypeSc
 ## Tech Stack & Hosting
 
 - **Frontend & Backend:** Next.js (App Router), React, TypeScript, Tailwind CSS v4, Motion (`motion/react`), `@dnd-kit`, Lucide icons
-- **Database:** Drizzle ORM + `@libsql/client` (local SQLite file in development; Turso `libsql://` or persistent volume in production)
+- **Database:** Drizzle ORM + `@libsql/client` (local SQLite file in development; **Turso** `libsql://` in production)
 - **Auth & Security:** Node `crypto.scrypt` password hashing with per-user salt, SHA-256 hashed opaque session tokens in `httpOnly` / `SameSite=Lax` cookies, Zod validation, rate limiting, and security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`)
 - **Testing & CI:** Vitest, Playwright, GitHub Actions
-- **Hosting:** Ready for **Vercel + Turso** (recommended) or **Render / Railway / Fly.io** via the included `Dockerfile`
+- **Hosting:** Deployed on **Vercel** with **Turso (libSQL)** (also includes a `Dockerfile` for Render, Railway, or Fly.io)
 
 ## Demo Test Accounts
 
-Run `pnpm db:seed` (locally or against your production Turso database) to create two ready-to-use judge accounts with open, done, overdue, due-today, and shared lists:
+Both demo accounts are **seeded automatically on first launch** (locally and on Vercel + Turso—no manual seed step required). You can sign in immediately with either account:
 
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| Primary test account | `demo@kinetiqrehab.app` | `DemoPass123!` |
-| Collaborator account | `alex@kinetiqrehab.app` | `DemoPass123!` |
+| Role | Email | Password | Pre-populated Data |
+| :--- | :--- | :--- | :--- |
+| Primary test account | `demo@kinetiqrehab.app` | `DemoPass123!` | 3 owned lists (`Product Launch`, `Personal`, `Weekend Errands`) with open, done, due-today, and overdue items, plus 1 shared list (`Design Review`, view-only) |
+| Collaborator account | `alex@kinetiqrehab.app` | `DemoPass123!` | Owns `Design Review` and has editor access to `Product Launch` |
+
+*(You can also run `pnpm db:seed` manually, or set `DISABLE_AUTO_SEED=true` to disable automatic seeding.)*
 
 ## Running Locally
 
@@ -49,25 +51,21 @@ Run `pnpm db:seed` (locally or against your production Turso database) to create
 # 1. Install dependencies
 pnpm install
 
-# 2. Create environment config (defaults work out of the box with local SQLite)
+# 2. (Optional) Copy environment config — defaults work out of the box with local SQLite
 cp .env.example .env.local
 
-# 3. Initialize database tables & seed judge demo accounts
-pnpm db:migrate
-pnpm db:seed
-
-# 4. Start the development server
+# 3. Start the development server (tables and demo accounts initialize automatically)
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000) and sign in with `demo@kinetiqrehab.app` / `DemoPass123!` or create a new account.
 
 ### Running Tests & Checks
 
 ```bash
 pnpm typecheck   # TypeScript strict check
 pnpm lint        # ESLint
-pnpm test        # Vitest unit + API/security integration tests
+pnpm test        # Vitest unit + DB integration & security tests
 pnpm test:e2e    # Playwright end-to-end browser tests
 pnpm build       # Production Next.js build
 ```
@@ -75,25 +73,21 @@ pnpm build       # Production Next.js build
 ## Deploying to Production (HTTPS)
 
 ### Option A: Vercel + Turso (Recommended)
-1. Create a free database on [Turso](https://turso.tech) and generate a database URL (`libsql://...`) and auth token.
-2. Push this repository to GitHub and import it into [Vercel](https://vercel.com).
-3. Add environment variables in Vercel Project Settings (or connect the Turso Vercel Marketplace integration, which sets `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` automatically—both naming conventions are supported):
-   - `TURSO_DATABASE_URL` (or `DATABASE_URL`) `= libsql://<your-db>.turso.io`
-   - `TURSO_AUTH_TOKEN` (or `DATABASE_AUTH_TOKEN`) `= <your-turso-token>`
-   - `APP_URL=https://<your-deployment-domain>` *(optional on Vercel; falls back to request/Vercel host)*
-   - *(Optional for live email delivery)* `RESEND_API_KEY` + `EMAIL_FROM` (or `SMTP_*`)
-   - *(Optional for OAuth)* `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` and/or `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET`
-4. Deploy. Tables initialize automatically on first request, and you can seed the judge demo accounts against Turso with:
-   ```bash
-   DATABASE_URL="libsql://..." DATABASE_AUTH_TOKEN="..." pnpm db:seed
-   ```
+1. Push this repository to GitHub and import it into [Vercel](https://vercel.com).
+2. Connect the **Turso** integration from the Vercel Marketplace (which automatically sets `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`), or add `DATABASE_URL` and `DATABASE_AUTH_TOKEN` manually. Both naming conventions are supported.
+3. *(Optional)* Add environment variables for extra features:
+   - `APP_URL=https://<your-domain>` *(optional on Vercel; falls back to the Vercel host automatically)*
+   - `RESEND_API_KEY` + `EMAIL_FROM` (or `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`) for live password-reset emails
+   - `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` and/or `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` for OAuth sign-in
+   - `DISABLE_AUTO_SEED=true` if you prefer starting with no demo accounts
+4. Deploy. Database tables and demo accounts initialize automatically on first request.
 
 ### Option B: Render / Railway / Fly.io (Docker)
 - Deploy directly using the included `Dockerfile`.
-- Mount a persistent disk at `/app/data` (with `DATABASE_URL=file:/app/data/app.db`) or point `DATABASE_URL` to Turso.
+- Mount a persistent disk at `/app/data` (with `DATABASE_URL=file:/app/data/app.db`) or connect a Turso database.
 - Configure `/api/health` as the HTTP health check endpoint.
 
-## Known Notes
-- **Password reset without an email provider:** In local development (when neither `RESEND_API_KEY` nor `SMTP_HOST` is set), the reset link is logged to the server console and shown in a dev-only preview box. In production (`NODE_ENV=production`), reset links are never returned in API responses—configure `RESEND_API_KEY` or `SMTP_HOST` for real email delivery.
-- **OAuth buttons:** "Continue with Google" and "Continue with GitHub" buttons render automatically when their respective client ID and secret environment variables are configured.
-- **Rate limiting:** Uses an in-memory sliding window per server instance; for multi-region high-traffic deployments, back it with Redis or edge rate limiting.
+## Known Issues & Notes
+- **Password reset without an email provider:** When neither `RESEND_API_KEY` nor `SMTP_HOST` is configured, local development logs the reset link to the server console and shows a dev-only preview link. In production (`NODE_ENV=production`), reset links are never returned in API responses—configure Resend or SMTP for live email delivery.
+- **OAuth buttons:** "Continue with Google" and "Continue with GitHub" buttons appear automatically when their respective client ID and secret environment variables are configured.
+- **Rate limiting:** Uses an in-memory sliding window per server instance; for high-traffic multi-instance production deployments, back rate limiting with Redis or an edge store.
