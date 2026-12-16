@@ -1,4 +1,4 @@
-# KinetiQRehab-todo
+# KinetiQRehab-tod
 
 A fast, secure, multi-user to-do list web application built with Next.js, TypeScript, Tailwind CSS, Drizzle ORM, and SQLite / Turso (libSQL).
 
