@@ -2,6 +2,9 @@
 
 A fast, secure, multi-user to-do list web application built with Next.js, TypeScript, Tailwind CSS, Drizzle ORM, and SQLite / Turso (libSQL).
 
+- **Live App:** https://kinetiqrehab-todo.vercel.app
+- **Repository:** https://github.com/cujo-o/KinetiQRehab-todo
+
 ## What Was Built
 
 ### Core Features

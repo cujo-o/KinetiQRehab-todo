@@ -77,7 +77,8 @@ export function AddItemBar({
             setText(e.target.value);
             if (error) setError(null);
           }}
-          placeholder="Add a task... (press / to focus)"
+          placeholder="Add a task..."
+          title="Add a task (press / to focus)"
           className="h-9 min-w-0 flex-1 bg-transparent text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
         />
 
