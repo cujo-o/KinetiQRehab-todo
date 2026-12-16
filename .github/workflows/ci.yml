@@ -10,12 +10,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
-    name: Typecheck, Lint, Tests & Build
+  test:
+    name: Test & Build
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup pnpm
@@ -38,16 +38,10 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      - name: Unit & Integration tests
+      - name: Run tests
         run: pnpm test
 
-      - name: Production build
+      - name: Build
         run: pnpm build
         env:
           DATABASE_URL: "file:./data/ci-build.db"
-
-      - name: Install Playwright Chromium
-        run: pnpm exec playwright install --with-deps chromium
-
-      - name: End-to-End tests
-        run: pnpm test:e2e

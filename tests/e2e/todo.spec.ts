@@ -238,7 +238,9 @@ test.describe("KinetiQRehab-todo E2E", () => {
     const handle = page.getByRole("button", { name: 'Reorder "Task Two"' });
     await handle.focus();
     await page.keyboard.press("Space");
+    await page.waitForTimeout(150);
     await page.keyboard.press("ArrowDown");
+    await page.waitForTimeout(150);
     await Promise.all([
       page.waitForResponse(
         (res) =>

@@ -16,7 +16,7 @@ A fast, secure, multi-user to-do list web application built with Next.js, TypeSc
 - **Filtering & Clear Completed:** Segmented filter (`All`, `Open`, `Done`) with live counts and a one-click **Clear completed** action.
 - **Password Reset by Email & OAuth:** Cryptographic single-use 30-minute reset tokens (sent via Resend or SMTP, with local dev link preview when unconfigured) plus full OAuth 2.0 support for **Google** and **GitHub** sign-in.
 - **List Sharing:** Invite other registered users by email with `Can edit` or `Can view` permissions, change roles, revoke access, or leave a shared list.
-- **Automated Tests & CI:** Vitest unit + DB integration/security tests, Playwright E2E tests, and a GitHub Actions workflow (`.github/workflows/ci.yml`) running on every push and PR.
+- **Automated Tests & CI:** Vitest unit + DB integration/security tests running on every push via GitHub Actions (`.github/workflows/ci.yml`), plus Playwright E2E tests runnable locally via `pnpm test:e2e`.
 - **Accessibility:** Full keyboard navigation, skip-to-content link, focus-trapped modals, ARIA labels, `aria-live` status announcements, `/` shortcut to add a task, and `prefers-reduced-motion` support.
 - **Dark Mode:** Light and dark themes honoring system preference initially, persisted in `localStorage` with zero flash on load.
 
