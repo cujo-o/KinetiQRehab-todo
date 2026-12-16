@@ -7,10 +7,10 @@ import * as schema from "./schema";
 const LOCAL_PRAGMAS = [
   `PRAGMA busy_timeout = 5000`,
   `PRAGMA journal_mode = WAL`,
+  `PRAGMA foreign_keys = ON`,
 ];
 
 const SCHEMA_STATEMENTS = [
-  `PRAGMA foreign_keys = ON`,
   `CREATE TABLE IF NOT EXISTS users (
     id TEXT PRIMARY KEY NOT NULL,
     email TEXT NOT NULL UNIQUE,
@@ -85,7 +85,10 @@ interface DbHolder {
 const globalForDb = globalThis as unknown as { __kinetiqTodoDb?: DbHolder };
 
 function resolveDatabaseUrl(): string {
-  const url = process.env.DATABASE_URL?.trim() || "file:./data/app.db";
+  const url =
+    process.env.DATABASE_URL?.trim() ||
+    process.env.TURSO_DATABASE_URL?.trim() ||
+    "file:./data/app.db";
   if (url.startsWith("file:") && url !== "file::memory:") {
     const filePath = url.slice("file:".length);
     const resolved = path.resolve(/* turbopackIgnore: true */ process.cwd(), filePath);
@@ -107,7 +110,10 @@ function getHolder(): DbHolder {
     globalForDb.__kinetiqTodoDb.client.close();
   }
 
-  const authToken = process.env.DATABASE_AUTH_TOKEN?.trim() || undefined;
+  const authToken =
+    process.env.DATABASE_AUTH_TOKEN?.trim() ||
+    process.env.TURSO_AUTH_TOKEN?.trim() ||
+    undefined;
   const client = createClient({ url, authToken });
   const db = drizzle(client, { schema });
 
@@ -125,14 +131,16 @@ export async function ensureDb(): Promise<LibSQLDatabase<typeof schema>> {
   const holder = getHolder();
   if (!holder.initPromise) {
     holder.initPromise = (async () => {
-      if (holder.url.startsWith("file:") && holder.url !== "file::memory:") {
-        for (const pragma of LOCAL_PRAGMAS) {
-          await holder.client.execute(pragma);
+      if (holder.url.startsWith("file:")) {
+        if (holder.url !== "file::memory:") {
+          for (const pragma of LOCAL_PRAGMAS) {
+            await holder.client.execute(pragma);
+          }
+        } else {
+          await holder.client.execute(`PRAGMA foreign_keys = ON`);
         }
       }
-      for (const stmt of SCHEMA_STATEMENTS) {
-        await holder.client.execute(stmt);
-      }
+      await holder.client.batch(SCHEMA_STATEMENTS, "write");
     })().catch((err) => {
       holder.initPromise = null;
       throw err;

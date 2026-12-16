@@ -77,10 +77,10 @@ pnpm build       # Production Next.js build
 ### Option A: Vercel + Turso (Recommended)
 1. Create a free database on [Turso](https://turso.tech) and generate a database URL (`libsql://...`) and auth token.
 2. Push this repository to GitHub and import it into [Vercel](https://vercel.com).
-3. Add environment variables in Vercel Project Settings:
-   - `DATABASE_URL=libsql://<your-db>.turso.io`
-   - `DATABASE_AUTH_TOKEN=<your-turso-token>`
-   - `APP_URL=https://<your-deployment-domain>`
+3. Add environment variables in Vercel Project Settings (or connect the Turso Vercel Marketplace integration, which sets `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` automatically—both naming conventions are supported):
+   - `TURSO_DATABASE_URL` (or `DATABASE_URL`) `= libsql://<your-db>.turso.io`
+   - `TURSO_AUTH_TOKEN` (or `DATABASE_AUTH_TOKEN`) `= <your-turso-token>`
+   - `APP_URL=https://<your-deployment-domain>` *(optional on Vercel; falls back to request/Vercel host)*
    - *(Optional for live email delivery)* `RESEND_API_KEY` + `EMAIL_FROM` (or `SMTP_*`)
    - *(Optional for OAuth)* `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` and/or `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET`
 4. Deploy. Tables initialize automatically on first request, and you can seed the judge demo accounts against Turso with:

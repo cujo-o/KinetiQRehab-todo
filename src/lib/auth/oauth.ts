@@ -30,6 +30,12 @@ export function getAppOrigin(request?: Request): string {
     const url = new URL(request.url);
     return url.origin;
   }
+  const vercelHost =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() ||
+    process.env.VERCEL_URL?.trim();
+  if (vercelHost) {
+    return `https://${vercelHost.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+  }
   return "http://localhost:3000";
 }
 
